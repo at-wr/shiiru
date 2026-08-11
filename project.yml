@@ -6,6 +6,11 @@ options:
   createIntermediateGroups: true
   xcodeVersion: "26.0"
 
+configs:
+  Debug: debug
+  Release: release
+  TestFlightMigration: release
+
 settings:
   base:
     # Single source of truth for app + extension versions (must match for
@@ -21,6 +26,9 @@ settings:
     DEVELOPMENT_TEAM: "SEWGNELGY8"
     ENABLE_USER_SCRIPT_SANDBOXING: "YES"
     ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "NO"
+  configs:
+    TestFlightMigration:
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) SHIIRU_TESTFLIGHT_MIGRATION"
 
 packages:
   PhoneNumberKit:
@@ -175,3 +183,12 @@ schemes:
         - ShiiruTests
     archive:
       config: Release
+
+  Shiiru TestFlight Migration:
+    build:
+      targets:
+        Shiiru: all
+    run:
+      config: TestFlightMigration
+    archive:
+      config: TestFlightMigration
