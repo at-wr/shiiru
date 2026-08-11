@@ -30,7 +30,10 @@ final class MessagesViewController: MSMessagesAppViewController {
         guard migrationPromptGate.claim(enabled: AppStoreMigrationPrompt.isEnabled) else { return }
         DispatchQueue.main.async { [weak self] in
             guard let self else { return }
-            AppStoreMigrationPrompt.present(from: self) { [weak self] url, completion in
+            AppStoreMigrationPrompt.present(
+                from: self,
+                destinationURL: AppStoreMigrationPrompt.handoffURL
+            ) { [weak self] url, completion in
                 guard let context = self?.extensionContext else {
                     completion(false)
                     return

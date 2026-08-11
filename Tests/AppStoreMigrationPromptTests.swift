@@ -3,7 +3,7 @@ import XCTest
 
 final class AppStoreMigrationPromptTests: XCTestCase {
 
-    func testProductURLTargetsShiiruMessagesListing() {
+    func testProductURLTargetsStandardShiiruAppStoreListing() {
         let components = URLComponents(
             url: AppStoreMigrationPrompt.productURL,
             resolvingAgainstBaseURL: false
@@ -12,10 +12,19 @@ final class AppStoreMigrationPromptTests: XCTestCase {
         XCTAssertEqual(components?.scheme, "https")
         XCTAssertEqual(components?.host, "apps.apple.com")
         XCTAssertEqual(components?.path, "/app/id6791303906")
-        XCTAssertEqual(
-            components?.queryItems,
-            [URLQueryItem(name: "app", value: "messages")]
+        XCTAssertNil(components?.query)
+    }
+
+    func testHandoffURLTargetsContainingAppStoreRoute() {
+        let components = URLComponents(
+            url: AppStoreMigrationPrompt.handoffURL,
+            resolvingAgainstBaseURL: false
         )
+
+        XCTAssertEqual(components?.scheme, "shiiru")
+        XCTAssertEqual(components?.host, "app-store")
+        XCTAssertTrue(AppStoreMigrationPrompt.isHandoffURL(AppStoreMigrationPrompt.handoffURL))
+        XCTAssertFalse(AppStoreMigrationPrompt.isHandoffURL(AppStoreMigrationPrompt.productURL))
     }
 
     func testPromptOffersStoreAndContinueActions() {
@@ -64,5 +73,47 @@ final class AppStoreMigrationPromptTests: XCTestCase {
         }
 
         XCTAssertEqual(presentationCount, 1)
+    }
+
+    func testSceneDelegateOpensQueuedAppStoreHandoffOnlyOnce() {
+        let sceneDelegate = SceneDelegate()
+        var openedURLs: [URL] = []
+
+        XCTAssertTrue(
+            sceneDelegate.queueAppStoreOpenIfNeeded(
+                urls: [AppStoreMigrationPrompt.handoffURL],
+                enabled: true
+            )
+        )
+        XCTAssertTrue(
+            sceneDelegate.openPendingAppStoreIfNeeded { url, completion in
+                openedURLs.append(url)
+                completion(true)
+            }
+        )
+        XCTAssertFalse(
+            sceneDelegate.openPendingAppStoreIfNeeded { url, completion in
+                openedURLs.append(url)
+                completion(true)
+            }
+        )
+        XCTAssertEqual(openedURLs, [AppStoreMigrationPrompt.productURL])
+    }
+
+    func testAppStoreHandoffConsumesContainingAppPrompt() {
+        let sceneDelegate = SceneDelegate()
+        var presentationCount = 0
+
+        XCTAssertTrue(
+            sceneDelegate.queueAppStoreOpenIfNeeded(
+                urls: [AppStoreMigrationPrompt.handoffURL],
+                enabled: true
+            )
+        )
+        sceneDelegate.presentMigrationPromptIfNeeded(enabled: true) {
+            presentationCount += 1
+        }
+
+        XCTAssertEqual(presentationCount, 0)
     }
 }

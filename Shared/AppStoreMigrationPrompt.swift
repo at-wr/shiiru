@@ -5,14 +5,23 @@ enum AppStoreMigrationPrompt {
     typealias OpenURL = (URL, @escaping (Bool) -> Void) -> Void
 
     static let productURL = URL(
-        string: "https://apps.apple.com/app/id6791303906?app=messages"
+        string: "https://apps.apple.com/app/id6791303906"
     )!
+    static let handoffURL = URL(string: "shiiru://app-store")!
 
     #if SHIIRU_TESTFLIGHT_MIGRATION
     static let isEnabled = true
     #else
     static let isEnabled = false
     #endif
+
+    static func isHandoffURL(_ url: URL) -> Bool {
+        url.scheme?.lowercased() == "shiiru"
+            && url.host?.lowercased() == "app-store"
+            && url.path.isEmpty
+            && url.query == nil
+            && url.fragment == nil
+    }
 
     static func makeAlert(onViewStore: @escaping () -> Void) -> UIAlertController {
         let alert = UIAlertController(
@@ -27,11 +36,15 @@ enum AppStoreMigrationPrompt {
         return alert
     }
 
-    static func present(from presenter: UIViewController, openURL: @escaping OpenURL) {
+    static func present(
+        from presenter: UIViewController,
+        destinationURL: URL = productURL,
+        openURL: @escaping OpenURL
+    ) {
         guard isEnabled, presenter.presentedViewController == nil else { return }
 
         let alert = makeAlert { [weak presenter] in
-            openURL(productURL) { success in
+            openURL(destinationURL) { success in
                 guard !success else { return }
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                     guard let presenter, presenter.presentedViewController == nil else { return }
