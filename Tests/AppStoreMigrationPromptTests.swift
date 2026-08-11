@@ -51,4 +51,18 @@ final class AppStoreMigrationPromptTests: XCTestCase {
         XCTAssertFalse(gate.claim(enabled: false))
         XCTAssertTrue(gate.claim(enabled: true))
     }
+
+    func testSceneDelegateOffersMigrationOnlyOncePerProcessLifetime() {
+        let sceneDelegate = SceneDelegate()
+        var presentationCount = 0
+
+        sceneDelegate.presentMigrationPromptIfNeeded(enabled: true) {
+            presentationCount += 1
+        }
+        sceneDelegate.presentMigrationPromptIfNeeded(enabled: true) {
+            presentationCount += 1
+        }
+
+        XCTAssertEqual(presentationCount, 1)
+    }
 }
