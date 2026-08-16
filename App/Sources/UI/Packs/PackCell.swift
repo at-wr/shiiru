@@ -52,7 +52,7 @@ final class PackCell: UITableViewCell {
 
         syncSwitch.addTarget(self, action: #selector(toggled), for: .valueChanged)
 
-        newBadge.text = "NEW"
+        newBadge.text = String(localized: "NEW")
         newBadge.font = .systemFont(ofSize: 11, weight: .bold)
         newBadge.textColor = .white
         newBadge.backgroundColor = Theme.accent
@@ -133,20 +133,20 @@ final class PackCell: UITableViewCell {
             syncSwitch.setOn(false, animated: animated)
             syncSwitch.isEnabled = true
         case .syncing(let progress):
-            statusLabel.text = "Syncing…"
+            statusLabel.text = String(localized: "Syncing…")
             statusLabel.textColor = Theme.accent
             progressView.isHidden = false
             progressView.setProgress(Float(progress), animated: animated)
             syncSwitch.setOn(true, animated: animated)
             syncSwitch.isEnabled = true
         case .synced:
-            statusLabel.text = "In iMessage · \(subtitle)"
+            statusLabel.text = String(localized: "In iMessage · \(subtitle)")
             statusLabel.textColor = .secondaryLabel
             progressView.isHidden = true
             syncSwitch.setOn(true, animated: animated)
             syncSwitch.isEnabled = true
         case .failed(let message):
-            statusLabel.text = "Failed: \(message)"
+            statusLabel.text = String(localized: "Failed: \(message)")
             statusLabel.textColor = .systemRed
             progressView.isHidden = true
             syncSwitch.setOn(false, animated: animated)

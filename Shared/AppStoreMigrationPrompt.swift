@@ -25,14 +25,14 @@ enum AppStoreMigrationPrompt {
 
     static func makeAlert(onViewStore: @escaping () -> Void) -> UIAlertController {
         let alert = UIAlertController(
-            title: "Shiiru is now on the App Store",
-            message: "This TestFlight build is temporary. Get the one-time purchase App Store version to keep using Shiiru and receive future updates.",
+            title: String(localized: "Shiiru is now on the App Store"),
+            message: String(localized: "This TestFlight build is temporary. Get the one-time purchase App Store version to keep using Shiiru and receive future updates."),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "View on App Store", style: .default) { _ in
+        alert.addAction(UIAlertAction(title: String(localized: "View on App Store"), style: .default) { _ in
             onViewStore()
         })
-        alert.addAction(UIAlertAction(title: "Continue Testing", style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localized: "Continue Testing"), style: .cancel))
         return alert
     }
 
@@ -57,11 +57,11 @@ enum AppStoreMigrationPrompt {
 
     private static func makeOpenFailureAlert() -> UIAlertController {
         let alert = UIAlertController(
-            title: "Unable to Open App Store",
-            message: "Please open the App Store and search for “Shiiru” manually.",
+            title: String(localized: "Unable to Open App Store"),
+            message: String(localized: "Please open the App Store and search for “Shiiru” manually."),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        alert.addAction(UIAlertAction(title: String(localized: "OK"), style: .default))
         return alert
     }
 }

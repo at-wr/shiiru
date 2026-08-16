@@ -10,7 +10,7 @@ final class CountryPickerViewController: UITableViewController, UISearchResultsU
     init() {
         filtered = allCountries
         super.init(style: .insetGrouped)
-        title = "Country"
+        title = String(localized: "Country")
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -23,7 +23,7 @@ final class CountryPickerViewController: UITableViewController, UISearchResultsU
         let search = UISearchController(searchResultsController: nil)
         search.searchResultsUpdater = self
         search.obscuresBackgroundDuringPresentation = false
-        search.searchBar.placeholder = "Search"
+        search.searchBar.placeholder = String(localized: "Search")
         navigationItem.searchController = search
         navigationItem.hidesSearchBarWhenScrolling = false
     }

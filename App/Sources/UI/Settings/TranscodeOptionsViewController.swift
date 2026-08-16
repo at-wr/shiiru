@@ -19,7 +19,7 @@ final class TranscodeOptionsViewController: UITableViewController {
 
     init() {
         super.init(style: .insetGrouped)
-        title = "Transcoding"
+        title = String(localized: "Transcoding")
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -44,19 +44,19 @@ final class TranscodeOptionsViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
         switch sections[section] {
         case .presets:
-            return """
+            return String(localized: "transcode.presetsFooter", defaultValue: """
             iMessage caps every sticker at 500 KB. A busy video sticker \
             can't keep full display size, fluid motion, and rich color all \
             at once inside that budget.
-            """
+            """)
         case .customKnobs:
-            return """
+            return String(localized: "transcode.knobsFooter", defaultValue: """
             Floors are best-effort. When even the floors don't fit, the \
             frame rate dips slightly and the canvas shrinks step by step \
             so the sticker stays animated.
-            """
+            """)
         case .actions:
-            return "Already-synced packs keep their current version until reprocessed."
+            return String(localized: "Already-synced packs keep their current version until reprocessed.")
         }
     }
 
@@ -78,27 +78,27 @@ final class TranscodeOptionsViewController: UITableViewController {
             cell.selectionStyle = .none
             switch indexPath.row {
             case 0:
-                cell.textLabel?.text = "Canvas Floor"
+                cell.textLabel?.text = String(localized: "Canvas Floor")
                 cell.accessoryView = menuButton(
                     options: TranscodePreset.canvasFloorChoices,
                     current: TranscodePreset.customCanvasFloor,
-                    format: { "\($0) px" },
+                    format: { "\($0) " + String(localized: "px") },
                     onPick: { TranscodePreset.customCanvasFloor = $0 }
                 )
             case 1:
-                cell.textLabel?.text = "Frame Rate Floor"
+                cell.textLabel?.text = String(localized: "Frame Rate Floor")
                 cell.accessoryView = menuButton(
                     options: TranscodePreset.fpsFloorChoices,
                     current: TranscodePreset.customFPSFloor,
-                    format: { "\(Int($0)) fps" },
+                    format: { "\(Int($0)) " + String(localized: "fps") },
                     onPick: { TranscodePreset.customFPSFloor = $0 }
                 )
             default:
-                cell.textLabel?.text = "Color Floor"
+                cell.textLabel?.text = String(localized: "Color Floor")
                 cell.accessoryView = menuButton(
                     options: TranscodePreset.colorFloorChoices,
                     current: TranscodePreset.customColorFloor,
-                    format: { "\($0) colors" },
+                    format: { "\($0) " + String(localized: "colors") },
                     onPick: { TranscodePreset.customColorFloor = $0 }
                 )
             }
@@ -106,7 +106,7 @@ final class TranscodeOptionsViewController: UITableViewController {
 
         case .actions:
             let cell = UITableViewCell(style: .default, reuseIdentifier: nil)
-            cell.textLabel?.text = "Reprocess Synced Packs Now"
+            cell.textLabel?.text = String(localized: "Reprocess Synced Packs Now")
             cell.textLabel?.textColor = .systemRed
             return cell
         }
@@ -156,17 +156,15 @@ final class TranscodeOptionsViewController: UITableViewController {
               !SharedStickerStore.shared.syncedPackIDs().isEmpty
         else { return }
         let alert = UIAlertController(
-            title: "Reprocess Synced Packs?",
-            message: "Applies the current setting to your synced sticker packs. "
-                + "This downloads and converts them again, which can take a while. "
-                + "Emoji and GIFs aren't affected by the preset and are left as they are.",
+            title: String(localized: "Reprocess Synced Packs?"),
+            message: String(localized: "Applies the current setting to your synced sticker packs. This downloads and converts them again, which can take a while. Emoji and GIFs aren't affected by the preset and are left as they are."),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Reprocess All", style: .default) { _ in
+        alert.addAction(UIAlertAction(title: String(localized: "Reprocess All"), style: .default) { _ in
             Self.reconvertAllSyncedPacks()
             Haptics.success()
         })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localized: "Cancel"), style: .cancel))
         present(alert, animated: true)
     }
 

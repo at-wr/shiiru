@@ -27,7 +27,7 @@ final class CodeViewController: OnboardingStepViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         setHero(hero)
-        titleLabel.text = "Enter Code"
+        titleLabel.text = String(localized: "Enter Code")
 
         let phone = codeInfo.phoneNumber.isEmpty ? "" : "+\(codeInfo.phoneNumber)"
         let sentToApp: Bool
@@ -36,8 +36,8 @@ final class CodeViewController: OnboardingStepViewController {
         default: sentToApp = false
         }
         subtitleLabel.text = sentToApp
-            ? "We've sent the code to the Telegram app\non your other device."
-            : "We've sent an SMS with the code\nto \(phone)."
+            ? String(localized: "We've sent the code to the Telegram app\non your other device.")
+            : String(localized: "We've sent an SMS with the code\nto \(phone).")
 
         codeView.length = codeLength
         codeView.onComplete = { [weak self] code in self?.submit(code) }
@@ -57,7 +57,7 @@ final class CodeViewController: OnboardingStepViewController {
         resendButton.addTarget(self, action: #selector(resend), for: .touchUpInside)
         contentStack.addArrangedSubview(resendButton)
 
-        actionButton.title = "Continue"
+        actionButton.title = String(localized: "Continue")
         actionButton.onTap = { [weak self] in
             guard let self, self.codeView.code.count == self.codeLength else { return }
             self.submit(self.codeView.code)
@@ -116,10 +116,10 @@ final class CodeViewController: OnboardingStepViewController {
 
     private func updateResendButton() {
         if secondsUntilResend > 0 {
-            resendButton.setTitle("Resend code in \(secondsUntilResend)s", for: .normal)
+            resendButton.setTitle(String(localized: "Resend code in \(secondsUntilResend)s"), for: .normal)
             resendButton.isEnabled = false
         } else {
-            resendButton.setTitle("Resend Code", for: .normal)
+            resendButton.setTitle(String(localized: "Resend Code"), for: .normal)
             resendButton.isEnabled = true
         }
     }

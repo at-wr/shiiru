@@ -315,9 +315,9 @@ enum ShiiruError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .downloadFailed: return "The sticker could not be downloaded from Telegram."
-        case .unsupportedSticker: return "This sticker format is not supported."
-        case .conversionFailed: return "The sticker could not be converted for iMessage."
+        case .downloadFailed: return String(localized: "The sticker could not be downloaded from Telegram.")
+        case .unsupportedSticker: return String(localized: "This sticker format is not supported.")
+        case .conversionFailed: return String(localized: "The sticker could not be converted for iMessage.")
         }
     }
 }
@@ -326,12 +326,12 @@ extension TDLibKit.Error {
 
     var friendlyMessage: String {
         switch message {
-        case "PHONE_NUMBER_INVALID": return "That phone number doesn't look right. Use the international format, e.g. +1 555 123 4567."
-        case "PHONE_CODE_INVALID": return "Wrong code. Double-check the code Telegram sent you."
-        case "PHONE_CODE_EXPIRED": return "That code expired. Request a new one."
-        case "PASSWORD_HASH_INVALID": return "Incorrect password. Try again."
+        case "PHONE_NUMBER_INVALID": return String(localized: "That phone number doesn't look right. Use the international format, e.g. +1 555 123 4567.")
+        case "PHONE_CODE_INVALID": return String(localized: "Wrong code. Double-check the code Telegram sent you.")
+        case "PHONE_CODE_EXPIRED": return String(localized: "That code expired. Request a new one.")
+        case "PASSWORD_HASH_INVALID": return String(localized: "Incorrect password. Try again.")
         case "Too Many Requests: retry after X", _ where message.hasPrefix("Too Many Requests"):
-            return "Too many attempts. Please wait a moment and try again."
+            return String(localized: "Too many attempts. Please wait a moment and try again.")
         default: return message
         }
     }

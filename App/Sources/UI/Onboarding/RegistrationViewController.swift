@@ -8,10 +8,10 @@ final class RegistrationViewController: OnboardingStepViewController, UITextFiel
     override func viewDidLoad() {
         super.viewDidLoad()
         setHero(AppIconMascotView())
-        titleLabel.text = "Your Name"
-        subtitleLabel.text = "This phone number is new to Telegram.\nEnter your name to create an account."
+        titleLabel.text = String(localized: "Your Name")
+        subtitleLabel.text = String(localized: "This phone number is new to Telegram.\nEnter your name to create an account.")
 
-        for (field, placeholder) in [(firstNameField, "First Name"), (lastNameField, "Last Name (optional)")] {
+        for (field, placeholder) in [(firstNameField, String(localized: "First Name")), (lastNameField, String(localized: "Last Name (optional)"))] {
             field.font = Theme.bodyFont()
             field.placeholder = placeholder
             field.textAlignment = .center
@@ -30,7 +30,7 @@ final class RegistrationViewController: OnboardingStepViewController, UITextFiel
         lastNameField.textContentType = .familyName
         lastNameField.returnKeyType = .go
 
-        actionButton.title = "Create Account"
+        actionButton.title = String(localized: "Create Account")
         actionButton.isEnabled = false
         actionButton.onTap = { [weak self] in self?.submit() }
     }

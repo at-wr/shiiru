@@ -35,10 +35,10 @@ enum TranscodePreset: String, CaseIterable {
 
     var title: String {
         switch self {
-        case .balanced: return "Balanced"
-        case .smoothMotion: return "Smooth Motion"
-        case .bigAndSharp: return "Big & Sharp"
-        case .custom: return "Custom"
+        case .balanced: return String(localized: "Balanced")
+        case .smoothMotion: return String(localized: "Smooth Motion")
+        case .bigAndSharp: return String(localized: "Big & Sharp")
+        case .custom: return String(localized: "Custom")
         }
     }
 
@@ -55,13 +55,13 @@ enum TranscodePreset: String, CaseIterable {
     var subtitle: String {
         switch self {
         case .balanced:
-            return "Trades size and smoothness evenly."
+            return String(localized: "Trades size and smoothness evenly.")
         case .smoothMotion:
-            return "Keeps animation fluid. Stickers may display smaller."
+            return String(localized: "Keeps animation fluid. Stickers may display smaller.")
         case .bigAndSharp:
-            return "Largest display size. Stickers may play choppier."
+            return String(localized: "Largest display size. Stickers may play choppier.")
         case .custom:
-            return "Custom canvas, frame-rate, and color floors."
+            return String(localized: "Custom canvas, frame-rate, and color floors.")
         }
     }
 

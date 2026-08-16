@@ -307,9 +307,9 @@ final class StickerPanelViewController: UIViewController {
         // Only synced categories appear, in Telegram's pane order
         // (EntityKeyboard.swift appends gifs, stickers, emoji).
         let available: [(String, Int)] = [
-            ("GIFs", Mode.gifs.rawValue),
-            ("Stickers", Mode.stickers.rawValue),
-            ("Emoji", Mode.emoji.rawValue),
+            (String(localized: "GIFs"), Mode.gifs.rawValue),
+            (String(localized: "Stickers"), Mode.stickers.rawValue),
+            (String(localized: "Emoji"), Mode.emoji.rawValue),
         ].filter { !(packsByMode[$0.1] ?? []).isEmpty }
         typeSwitcher.isHidden = available.count <= 1
         if !available.contains(where: { $0.1 == mode.rawValue }) {
@@ -445,7 +445,7 @@ final class StickerPanelViewController: UIViewController {
         emoji.textAlignment = .center
 
         let label = UILabel()
-        label.text = "No stickers yet.\nOpen the Shiiru app, log in to Telegram,\nand switch on your favorite packs."
+        label.text = String(localized: "No stickers yet.\nOpen the Shiiru app, log in to Telegram,\nand switch on your favorite packs.")
         label.font = .systemFont(ofSize: 15)
         label.textColor = .secondaryLabel
         label.textAlignment = .center

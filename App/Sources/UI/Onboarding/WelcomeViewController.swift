@@ -23,7 +23,7 @@ final class WelcomeViewController: UIViewController {
         titleLabel.textAlignment = .center
 
         let subtitleLabel = UILabel()
-        subtitleLabel.text = "Your Telegram stickers,\nright inside iMessage."
+        subtitleLabel.text = String(localized: "Your Telegram stickers,\nright inside iMessage.")
         subtitleLabel.font = Theme.bodyFont()
         subtitleLabel.textColor = .secondaryLabel
         subtitleLabel.textAlignment = .center
@@ -32,25 +32,25 @@ final class WelcomeViewController: UIViewController {
         let steps = UIStackView(arrangedSubviews: [
             makeFeatureRow(
                 icon: "paperplane.fill", color: UIColor(hex: 0x2AABEE),
-                title: "Log in with Telegram",
-                detail: "Directly from your device — nothing in between."
+                title: String(localized: "Log in with Telegram"),
+                detail: String(localized: "Directly from your device — nothing in between.")
             ),
             makeFeatureRow(
                 icon: "square.grid.2x2.fill", color: UIColor(hex: 0x34C759),
-                title: "Pick your packs",
-                detail: "Static and animated stickers, converted for iMessage."
+                title: String(localized: "Pick your packs"),
+                detail: String(localized: "Static and animated stickers, converted for iMessage.")
             ),
             makeFeatureRow(
                 icon: "message.fill", color: UIColor(hex: 0xFF9F0A),
-                title: "Send from Messages",
-                detail: "Tap to send, or peel and drop onto any bubble."
+                title: String(localized: "Send from Messages"),
+                detail: String(localized: "Tap to send, or peel and drop onto any bubble.")
             ),
         ])
         steps.axis = .vertical
         steps.spacing = 20
 
         let button = FilledButton()
-        button.title = "Connect Telegram"
+        button.title = String(localized: "Connect Telegram")
         button.onTap = { [weak self] in self?.onContinue?() }
 
         let mascotContainer = UIStackView(arrangedSubviews: [mascot])

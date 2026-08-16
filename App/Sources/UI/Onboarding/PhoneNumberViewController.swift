@@ -13,8 +13,8 @@ final class PhoneNumberViewController: OnboardingStepViewController, UITextField
     override func viewDidLoad() {
         super.viewDidLoad()
         setHero(TGSHeroView(name: "IntroPhone"))
-        titleLabel.text = "Your Phone"
-        subtitleLabel.text = "Please confirm your country code\nand enter your phone number."
+        titleLabel.text = String(localized: "Your Phone")
+        subtitleLabel.text = String(localized: "Please confirm your country code\nand enter your phone number.")
 
         var countryConfig = UIButton.Configuration.plain()
         countryConfig.baseForegroundColor = .label
@@ -92,7 +92,7 @@ final class PhoneNumberViewController: OnboardingStepViewController, UITextField
             numberField.bottomAnchor.constraint(equalTo: fieldRow.bottomAnchor),
         ])
 
-        actionButton.title = "Continue"
+        actionButton.title = String(localized: "Continue")
         actionButton.isEnabled = false
         actionButton.onTap = { [weak self] in self?.confirmAndSubmit() }
 
@@ -131,7 +131,7 @@ final class PhoneNumberViewController: OnboardingStepViewController, UITextField
         } else if let match = CountryCodes.country(forDialPrefix: digits) {
             countryButton.configuration?.title = "\(match.flag)  \(match.name)"
         } else {
-            countryButton.configuration?.title = digits.isEmpty ? "Choose a Country" : "Invalid Country Code"
+            countryButton.configuration?.title = digits.isEmpty ? String(localized: "Choose a Country") : String(localized: "Invalid Country Code")
         }
         updateContinueState()
     }
@@ -164,11 +164,11 @@ final class PhoneNumberViewController: OnboardingStepViewController, UITextField
         let pretty = "+\(dialDigits) \(CountryCodes.format(nationalDigits: nationalDigits, dialCode: dialDigits))"
         let alert = UIAlertController(
             title: pretty,
-            message: "Is this the correct number?",
+            message: String(localized: "Is this the correct number?"),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Edit", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Continue", style: .default) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: String(localized: "Edit"), style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localized: "Continue"), style: .default) { [weak self] _ in
             self?.submit()
         })
         present(alert, animated: true)

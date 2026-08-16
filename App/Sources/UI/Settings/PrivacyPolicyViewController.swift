@@ -2,7 +2,7 @@ import UIKit
 
 final class PrivacyPolicyViewController: UIViewController {
 
-    static let policyText = """
+    static let policyText = String(localized: "privacyPolicy", defaultValue: """
     Shiiru Privacy Policy
 
     Last updated: July 15, 2026
@@ -42,11 +42,11 @@ final class PrivacyPolicyViewController: UIViewController {
     6. Changes
     If this policy ever changes, the updated text ships inside the app — the \
     same place you're reading now.
-    """
+    """)
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Privacy Policy"
+        title = String(localized: "Privacy Policy")
         view.backgroundColor = .systemBackground
         navigationItem.largeTitleDisplayMode = .never
 

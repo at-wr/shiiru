@@ -17,7 +17,9 @@ final class PacksViewController: UIViewController, UITableViewDataSource, UITabl
     /// (deleted or archived there). They stay usable in iMessage, so they
     /// stay visible here — in their own section — until switched off.
     private var orphanedPacks: [StickerManifest.Pack] = []
-    private let kindSwitcher = UISegmentedControl(items: ["Stickers", "Emoji", "GIFs"])
+    private let kindSwitcher = UISegmentedControl(items: [
+        String(localized: "Stickers"), String(localized: "Emoji"), String(localized: "GIFs"),
+    ])
     private var currentKind: Int { kindSwitcher.selectedSegmentIndex }
     private var visibleSets: [StickerSetInfo] { currentKind == 1 ? emojiSets : sets }
     private var visibleOrphans: [StickerManifest.Pack] {
@@ -31,17 +33,17 @@ final class PacksViewController: UIViewController, UITableViewDataSource, UITabl
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "My Stickers"
+        title = String(localized: "My Stickers")
         view.backgroundColor = Theme.background
         navigationItem.rightBarButtonItem = UIBarButtonItem(
             image: UIImage(systemName: "ellipsis.circle"),
             menu: UIMenu(children: [
                 UIAction(
-                    title: "Sync All Packs",
+                    title: String(localized: "Sync All Packs"),
                     image: UIImage(systemName: "square.and.arrow.down.on.square")
                 ) { [weak self] _ in self?.syncAll() },
                 UIAction(
-                    title: "Remove All from iMessage",
+                    title: String(localized: "Remove All from iMessage"),
                     image: UIImage(systemName: "trash"),
                     attributes: .destructive
                 ) { [weak self] _ in self?.confirmRemoveAll() },
@@ -108,18 +110,18 @@ final class PacksViewController: UIViewController, UITableViewDataSource, UITabl
 
     private func confirmRemoveAll() {
         let alert = UIAlertController(
-            title: "Remove All Synced Stickers?",
-            message: "Your packs stay in Telegram; this only clears them from iMessage.",
+            title: String(localized: "Remove All Synced Stickers?"),
+            message: String(localized: "Your packs stay in Telegram; this only clears them from iMessage."),
             preferredStyle: .actionSheet
         )
-        alert.addAction(UIAlertAction(title: "Remove All", style: .destructive) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: String(localized: "Remove All"), style: .destructive) { [weak self] _ in
             SharedStickerStore.shared.removeAll()
             StickerSyncEngine.shared.resetAllPhases()
             self?.orphanedPacks = []
             self?.tableView.reloadData()
             Haptics.success()
         })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localized: "Cancel"), style: .cancel))
         present(alert, animated: true)
     }
 
@@ -184,11 +186,11 @@ final class PacksViewController: UIViewController, UITableViewDataSource, UITabl
             scheduleCoverBackfill()
         } catch {
             let alert = UIAlertController(
-                title: "Couldn't Load Stickers",
+                title: String(localized: "Couldn't Load Stickers"),
                 message: error.telegramFriendlyMessage,
                 preferredStyle: .alert
             )
-            alert.addAction(UIAlertAction(title: "OK", style: .default))
+            alert.addAction(UIAlertAction(title: String(localized: "OK"), style: .default))
             present(alert, animated: true)
         }
         loadingSpinner.stopAnimating()
@@ -365,16 +367,16 @@ final class PacksViewController: UIViewController, UITableViewDataSource, UITabl
     }
 
     func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        section == 1 ? "No Longer on Telegram" : nil
+        section == 1 ? String(localized: "No Longer on Telegram") : nil
     }
 
     func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
         if section == 1 {
-            return "These packs were removed or archived in Telegram. They still work in iMessage; switch one off to delete it from this device."
+            return String(localized: "These packs were removed or archived in Telegram. They still work in iMessage; switch one off to delete it from this device.")
         }
         return sets.isEmpty
             ? nil
-            : "Enabled packs appear in Messages: open a conversation, tap ‘+’, and scroll to Shiiru. Hold and drag to re-arrange."
+            : String(localized: "Enabled packs appear in Messages: open a conversation, tap ‘+’, and scroll to Shiiru. Hold and drag to re-arrange.")
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -389,8 +391,8 @@ final class PacksViewController: UIViewController, UITableViewDataSource, UITabl
             let key = StickerSyncEngine.gifsPackID
             cell.representedID = key
             cell.configure(
-                title: "Saved GIFs",
-                subtitle: gifCount > 0 ? "\(gifCount) GIFs from Telegram" : "Your saved GIFs from Telegram",
+                title: String(localized: "Saved GIFs"),
+                subtitle: gifCount > 0 ? String(localized: "\(gifCount) GIFs from Telegram") : String(localized: "Your saved GIFs from Telegram"),
                 phase: sync.phases[key] ?? .idle,
                 isNew: false
             )
@@ -421,7 +423,7 @@ final class PacksViewController: UIViewController, UITableViewDataSource, UITabl
         cell.representedID = pack.id
         cell.configure(
             title: pack.title,
-            subtitle: "\(pack.stickers.count) stickers",
+            subtitle: String(localized: "\(pack.stickers.count) stickers"),
             phase: .synced
         )
         cell.onToggle = { [weak self] enabled in
@@ -452,11 +454,11 @@ final class PacksViewController: UIViewController, UITableViewDataSource, UITabl
     }
 
     private func configure(_ cell: PackCell, with info: StickerSetInfo) {
-        var subtitle = "\(info.size) stickers"
+        var subtitle = String(localized: "\(info.size) stickers")
         let hasAnimated = info.covers.contains { $0.format == .stickerFormatTgs }
         let hasVideo = info.covers.contains { $0.format == .stickerFormatWebm }
-        if hasAnimated { subtitle += " · Animated" }
-        else if hasVideo { subtitle += " · Video" }
+        if hasAnimated { subtitle += String(localized: " · Animated") }
+        else if hasVideo { subtitle += String(localized: " · Video") }
 
         let packID = String(info.id.rawValue)
         cell.representedID = packID
@@ -550,12 +552,12 @@ private final class EmptyStateView: UIView {
         mascotContainer.alignment = .center
 
         let titleLabel = UILabel()
-        titleLabel.text = "No Sticker Packs"
+        titleLabel.text = String(localized: "No Sticker Packs")
         titleLabel.font = Theme.titleFont()
         titleLabel.textAlignment = .center
 
         let body = UILabel()
-        body.text = "Add sticker packs in Telegram first,\nthen pull to refresh."
+        body.text = String(localized: "Add sticker packs in Telegram first,\nthen pull to refresh.")
         body.font = Theme.footnoteFont()
         body.textColor = .secondaryLabel
         body.textAlignment = .center

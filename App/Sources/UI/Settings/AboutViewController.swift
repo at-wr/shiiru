@@ -16,7 +16,7 @@ final class AboutViewController: UIViewController, UITableViewDataSource, UITabl
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "About"
+        title = String(localized: "About")
         navigationItem.largeTitleDisplayMode = .never
         view.backgroundColor = Theme.background
 
@@ -63,7 +63,7 @@ final class AboutViewController: UIViewController, UITableViewDataSource, UITabl
         nameLabel.textAlignment = .center
 
         let taglineLabel = UILabel()
-        taglineLabel.text = "Your Telegram stickers in iMessage"
+        taglineLabel.text = String(localized: "Your Telegram stickers in iMessage")
         taglineLabel.font = Theme.footnoteFont()
         taglineLabel.textColor = .secondaryLabel
         taglineLabel.textAlignment = .center
@@ -97,7 +97,7 @@ final class AboutViewController: UIViewController, UITableViewDataSource, UITabl
     }
 
     func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
-        "Made with ♥ and TDLib."
+        String(localized: "Made with ♥ and TDLib.")
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
@@ -108,13 +108,13 @@ final class AboutViewController: UIViewController, UITableViewDataSource, UITabl
         case .version:
             cell.configure(
                 icon: "number", color: UIColor(hex: 0x5856D6),
-                title: "Version \(Bundle.main.appVersion)",
+                title: String(localized: "Version \(Bundle.main.appVersion)"),
                 accessory: .none
             )
         case .github:
             cell.configure(
                 icon: "chevron.left.forwardslash.chevron.right", color: Theme.accent,
-                title: "Source on GitHub",
+                title: String(localized: "Source on GitHub"),
                 accessory: .disclosure
             )
         case .license:
@@ -126,7 +126,7 @@ final class AboutViewController: UIViewController, UITableViewDataSource, UITabl
         case .reportProblem:
             cell.configure(
                 icon: "exclamationmark.bubble.fill", color: UIColor(hex: 0xFF2D55),
-                title: "Report a Problem",
+                title: String(localized: "Report a Problem"),
                 accessory: .disclosure
             )
         }

@@ -8,7 +8,7 @@ final class MainTabBarController: UITabBarController {
         let stickers = UINavigationController(rootViewController: PacksViewController())
         stickers.navigationBar.prefersLargeTitles = true
         stickers.tabBarItem = UITabBarItem(
-            title: "Stickers",
+            title: String(localized: "Stickers"),
             image: UIImage(systemName: "square.grid.2x2"),
             selectedImage: UIImage(systemName: "square.grid.2x2.fill")
         )
@@ -16,7 +16,7 @@ final class MainTabBarController: UITabBarController {
         let settings = UINavigationController(rootViewController: SettingsViewController())
         settings.navigationBar.prefersLargeTitles = true
         settings.tabBarItem = UITabBarItem(
-            title: "Settings",
+            title: String(localized: "Settings"),
             image: UIImage(systemName: "gearshape"),
             selectedImage: UIImage(systemName: "gearshape.fill")
         )

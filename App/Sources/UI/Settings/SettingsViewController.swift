@@ -26,7 +26,7 @@ final class SettingsViewController: UITableViewController {
 
     init() {
         super.init(style: .insetGrouped)
-        title = "Settings"
+        title = String(localized: "Settings")
     }
 
     required init?(coder: NSCoder) { fatalError() }
@@ -66,9 +66,9 @@ final class SettingsViewController: UITableViewController {
     override func tableView(_ tableView: UITableView, titleForFooterInSection section: Int) -> String? {
         switch sections[section].rows.first {
         case .autoAdd:
-            return "New packs added to your Telegram account will start syncing to iMessage automatically."
+            return String(localized: "New packs added to your Telegram account will start syncing to iMessage automatically.")
         case .clearSynced:
-            return "Shiiru \(Bundle.main.appVersion)"
+            return String(localized: "Shiiru \(Bundle.main.appVersion)")
         default:
             return nil
         }
@@ -107,7 +107,7 @@ final class SettingsViewController: UITableViewController {
         case .autoAdd:
             cell.configure(
                 icon: "plus.circle.fill", color: UIColor(hex: 0x2AABEE),
-                title: "Auto-Add New Packs",
+                title: String(localized: "Auto-Add New Packs"),
                 accessory: .toggle(isOn: Preferences.autoAddNewPacks) { enabled in
                     Preferences.autoAddNewPacks = enabled
                 }
@@ -115,43 +115,43 @@ final class SettingsViewController: UITableViewController {
         case .transcode:
             cell.configure(
                 icon: TranscodePreset.current.symbolName, color: UIColor(hex: 0xAF52DE),
-                title: "Transcoding",
+                title: String(localized: "Transcoding"),
                 accessory: .disclosure
             )
         case .howTo:
             cell.configure(
                 icon: "message.fill", color: UIColor(hex: 0x34C759),
-                title: "How to Use in Messages",
+                title: String(localized: "How to Use in Messages"),
                 accessory: .disclosure
             )
         case .privacy:
             cell.configure(
                 icon: "hand.raised.fill", color: UIColor(hex: 0x8E8E93),
-                title: "Privacy Policy",
+                title: String(localized: "Privacy Policy"),
                 accessory: .disclosure
             )
         case .acknowledgements:
             cell.configure(
                 icon: "text.book.closed.fill", color: UIColor(hex: 0xFF9F0A),
-                title: "Acknowledgements",
+                title: String(localized: "Acknowledgements"),
                 accessory: .disclosure
             )
         case .about:
             cell.configure(
                 icon: "info.circle.fill", color: UIColor(hex: 0x0079FF),
-                title: "About Shiiru",
+                title: String(localized: "About Shiiru"),
                 accessory: .disclosure
             )
         case .clearSynced:
             cell.configure(
                 icon: "trash.fill", color: UIColor(hex: 0xFF453A),
-                title: "Remove All Synced Stickers",
+                title: String(localized: "Remove All Synced Stickers"),
                 accessory: .none
             )
         case .logOut:
             cell.configure(
                 icon: "rectangle.portrait.and.arrow.right.fill", color: UIColor(hex: 0xFF453A),
-                title: "Log Out",
+                title: String(localized: "Log Out"),
                 titleColor: .systemRed,
                 accessory: .none
             )
@@ -183,26 +183,26 @@ final class SettingsViewController: UITableViewController {
 
     private func confirmClearSynced() {
         let alert = UIAlertController(
-            title: "Remove All Synced Stickers?",
-            message: "Your packs stay in Telegram; this only clears them from iMessage.",
+            title: String(localized: "Remove All Synced Stickers?"),
+            message: String(localized: "Your packs stay in Telegram; this only clears them from iMessage."),
             preferredStyle: .actionSheet
         )
-        alert.addAction(UIAlertAction(title: "Remove All", style: .destructive) { _ in
+        alert.addAction(UIAlertAction(title: String(localized: "Remove All"), style: .destructive) { _ in
             SharedStickerStore.shared.removeAll()
             StickerSyncEngine.shared.resetAllPhases()
             Haptics.success()
         })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localized: "Cancel"), style: .cancel))
         present(alert, animated: true)
     }
 
     private func confirmLogOut() {
         let alert = UIAlertController(
-            title: "Log Out of Telegram?",
-            message: "Synced stickers will also be removed from iMessage.",
+            title: String(localized: "Log Out of Telegram?"),
+            message: String(localized: "Synced stickers will also be removed from iMessage."),
             preferredStyle: .actionSheet
         )
-        alert.addAction(UIAlertAction(title: "Log Out", style: .destructive) { _ in
+        alert.addAction(UIAlertAction(title: String(localized: "Log Out"), style: .destructive) { _ in
             if DemoSession.isActive {
                 DemoSession.deactivate()
                 return
@@ -211,7 +211,7 @@ final class SettingsViewController: UITableViewController {
             StickerSyncEngine.shared.resetAllPhases()
             Task { await TelegramService.shared.logOut() }
         })
-        alert.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alert.addAction(UIAlertAction(title: String(localized: "Cancel"), style: .cancel))
         present(alert, animated: true)
     }
 }
@@ -227,15 +227,15 @@ extension Bundle {
 final class HowToViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Messages Setup"
+        title = String(localized: "Messages Setup")
         view.backgroundColor = .systemBackground
         navigationItem.largeTitleDisplayMode = .never
 
         let steps: [(String, String)] = [
-            ("1", "Open Messages and go to any conversation."),
-            ("2", "Tap the ‘+’ button next to the text field."),
-            ("3", "Scroll to the bottom of the menu. Newly installed iMessage apps like Shiiru appear last."),
-            ("4", "Tap Shiiru, then tap a sticker to send it, or drag it onto any bubble."),
+            ("1", String(localized: "Open Messages and go to any conversation.")),
+            ("2", String(localized: "Tap the ‘+’ button next to the text field.")),
+            ("3", String(localized: "Scroll to the bottom of the menu. Newly installed iMessage apps like Shiiru appear last.")),
+            ("4", String(localized: "Tap Shiiru, then tap a sticker to send it, or drag it onto any bubble.")),
         ]
 
         let stack = UIStackView()
@@ -267,7 +267,7 @@ final class HowToViewController: UIViewController {
         }
 
         let tip = UILabel()
-        tip.text = "Tip: in the Messages app list, tap “Edit” to pin Shiiru to your favorites."
+        tip.text = String(localized: "Tip: in the Messages app list, tap “Edit” to pin Shiiru to your favorites.")
         tip.font = Theme.footnoteFont()
         tip.textColor = .secondaryLabel
         tip.numberOfLines = 0

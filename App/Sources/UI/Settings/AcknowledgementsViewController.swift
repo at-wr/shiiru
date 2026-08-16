@@ -14,7 +14,7 @@ final class AcknowledgementsViewController: UITableViewController {
     private let entries: [Entry] = [
         Entry(
             name: "TDLib",
-            detail: "Telegram Database Library — the official client library that powers Shiiru's Telegram connection.",
+            detail: String(localized: "Telegram Database Library — the official client library that powers Shiiru's Telegram connection."),
             license: "Boost Software License 1.0",
             licenseText: OpenSourceLicenses.boost,
             icon: "paperplane.fill",
@@ -22,7 +22,7 @@ final class AcknowledgementsViewController: UITableViewController {
         ),
         Entry(
             name: "TDLibKit",
-            detail: "Swift wrapper around TDLib with generated APIs, by Swiftgram.",
+            detail: String(localized: "Swift wrapper around TDLib with generated APIs, by Swiftgram."),
             license: "MIT License",
             licenseText: OpenSourceLicenses.tdLibKitMIT,
             icon: "swift",
@@ -30,7 +30,7 @@ final class AcknowledgementsViewController: UITableViewController {
         ),
         Entry(
             name: "Telegram iOS",
-            detail: "The login monkey animations are the original TGS assets from the official Telegram-iOS app.",
+            detail: String(localized: "The login monkey animations are the original TGS assets from the official Telegram-iOS app."),
             license: "GPL-2.0",
             licenseText: OpenSourceLicenses.telegramAssetsNote,
             icon: "app.grid",
@@ -54,7 +54,7 @@ final class AcknowledgementsViewController: UITableViewController {
         ),
         Entry(
             name: "Lottie",
-            detail: "Airbnb's animation engine, used to render animated TGS stickers.",
+            detail: String(localized: "Airbnb's animation engine, used to render animated TGS stickers."),
             license: "Apache License 2.0",
             licenseText: OpenSourceLicenses.apache2,
             icon: "circle.dotted.and.circle",
@@ -64,7 +64,7 @@ final class AcknowledgementsViewController: UITableViewController {
 
     init() {
         super.init(style: .insetGrouped)
-        title = "Acknowledgements"
+        title = String(localized: "Acknowledgements")
     }
 
     required init?(coder: NSCoder) { fatalError() }
